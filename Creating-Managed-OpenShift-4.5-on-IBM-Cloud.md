@@ -1,0 +1,1 @@
+Creating Managed OpenShift 4.5 on IBM Cloud
