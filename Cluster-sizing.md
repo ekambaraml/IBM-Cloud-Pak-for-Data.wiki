@@ -1,1 +1,1 @@
-Sales Configurator
+Sales Configurator![Sample screenshot](https://github.com/ekambaraml/IBM-Cloud-Pak-for-Data/blob/main/images/salesconfig.png)
