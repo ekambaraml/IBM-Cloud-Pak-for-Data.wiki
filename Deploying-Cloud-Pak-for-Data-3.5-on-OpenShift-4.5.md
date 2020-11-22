@@ -1,0 +1,1 @@
+Deploying Cloud Pak for Data 3.5 on OpenShift 4.5
