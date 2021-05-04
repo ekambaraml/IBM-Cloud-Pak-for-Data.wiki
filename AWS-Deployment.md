@@ -5,25 +5,22 @@
 
 ### 1. Getting the Installers
 
+On Bastion Host
 
-     On Bastion Host
-
-       Download and extract the install program for your operating system and place the file in the directory where you will store the installation configuration files.
-
+Download and extract the install program for your operating system and place the file in the directory where you will store the installation configuration files.
 
 
-       wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-client-linux.tar.gz
-       wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-install-linux.tar.gz
 
-       * Unpack and install
+wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-client-linux.tar.gz
+wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-install-linux.tar.gz
+
+* Unpack and install
          
-         tar xvf openshift-client-linux.tar.gz
-         cp oc /usr/bin
-         cp kubectl /usr/bin
+tar xvf openshift-client-linux.tar.gz
+cp oc /usr/bin
+cp kubectl /usr/bin
 
-         tar xvf openshift-install-linux.tar.gz
-
-
+tar xvf openshift-install-linux.tar.gz
 
 
 
