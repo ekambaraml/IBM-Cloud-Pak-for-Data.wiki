@@ -3,10 +3,11 @@
 
 
 
-###  1. Getting the Installers
-Download and extract the install program for your operating system and place the file in the directory where you will store the installation configuration files.
+### 1. Getting the Installers
 
-wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-client-linux.tar.gz
+       Download and extract the install program for your operating system and place the file in the directory where you will store the installation configuration files.
+
+       wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-client-linux.tar.gz
 wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-install-linux.tar.gz
 
 
