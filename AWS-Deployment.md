@@ -15,6 +15,16 @@
        wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-client-linux.tar.gz
        wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-install-linux.tar.gz
 
+       * Unpack and install
+         
+         tar xvf openshift-client-linux.tar.gz
+         cp oc /usr/bin
+         cp kubectl /usr/bin
+
+         tar xvf openshift-install-linux.tar.gz
+
+
+
 
 
       * Pull secret
