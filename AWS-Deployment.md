@@ -1,26 +1,28 @@
 # Deploying OpenShift in AWS Restricted and customer Network
 
 
+
 ## 1.0 Account setup
 
-1.1 AWS Account setup
+  * 1.1 AWS Account setup
 
-1.2 RedHat Subscription
+  * 1.2 RedHat Subscription
 
-1.3 Cloud Pak for Data entitlement
+  * 1.3 Cloud Pak for Data entitlement
 
 
 
 ## 2.0 Bastion Host preparation
 
-
 2.1 Getting the Installers
 
-Download and extract the install program for your operating system and place the file in the directory where you will store the installation configuration files.
+   * Download installer
 
-wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-client-linux.tar.gz
-wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-install-linux.tar.gz
-
+     Download and extract the install program for your operating system and place the file in the directory where you will store the installation configuration files.
+   ```
+   wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-client-linux.tar.gz
+   wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-install-linux.tar.gz
+   ```
 * Unpack and install
          
 tar xvf openshift-client-linux.tar.gz
