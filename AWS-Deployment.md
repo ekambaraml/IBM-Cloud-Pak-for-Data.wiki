@@ -36,7 +36,7 @@
     # aws ec2 describe-instances
     # aws ec2 create-tags --resources i-01add53a0b447ea7b --tags Key=Name,Value=cx-bastion
     # chmod 600 /root/.ssh/cx-eu-key.pem
-    # ssh -i ~/.ssh/cx-eu-key.pem  ec2-user@35.178.106.228
+    # ssh -i ~/.ssh/cx-eu-key.pem  ec2-user@<ip address>
 
 
     ; Attach volume to an instance
@@ -52,29 +52,41 @@
     ; Stop and terminate the Bastion
     # aws ec2 stop-instances --instance-ids <i-1234567890abcdef0>
     # aws ec2 terminate-instances --instance-ids <i-1234567890abcdef0>
-```
+    ```
 
 
-
-
-2.1 Getting the Installers
-
-   * Download installer
+  * 2.2 Getting the Installers
 
      Download and extract the install program for your operating system and place the file in the directory where you will store the installation configuration files.
-   ```
-   wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-client-linux.tar.gz
-   wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-install-linux.tar.gz
-   ```
-* Unpack and install
+     ```
+     ; Login to the bastion host
+     # ssh -i ~/.ssh/cx-eu-key.pem  ec2-user@<ip-address>
+
+     ; Download OCP 4.6.27 installer and cli
+     # wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-client-linux.tar.gz
+     # wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.6.27/openshift-install-linux.tar.gz
+ 
+     ; Unpack and install
          
-tar xvf openshift-client-linux.tar.gz
-cp oc /usr/bin
-cp kubectl /usr/bin
+     # tar xvf openshift-client-linux.tar.gz
+     # cp oc /usr/bin
+     # oc version
+       Client Version: 4.6.27
 
-tar xvf openshift-install-linux.tar.gz
+     # cp kubectl /usr/bin
+     # kubectl  version
+       Client Version: version.Info{Major:"1", Minor:"19", GitVersion:"v1.19.0", 
+       GitCommit:"7eec1ed62a6d1df3da17e9cf43782141093829a7", GitTreeState:"clean", BuildDate:"2021-04-22T19:35:31Z", 
+       GoVersion:"go1.15.7", Compiler:"gc", Platform:"linux/amd64"}
 
 
+     # tar xvf openshift-install-linux.tar.gz
+     # ./openshift-install  version
+       ./openshift-install 4.6.27
+      built from commit c47fb1296122a601bc578b9251ba1fb3c7dd4fd1
+      release image quay.io/openshift-release-dev/ocp-release@sha256:63545e67cc2af126e289de269ad59940e072af68f4f0cb9c37734f5374afeb60
+
+     ```
 
 Pull secret
 Download or copy your pull secret. The install program will prompt you for your pull secret during installation.
