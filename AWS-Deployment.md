@@ -103,6 +103,8 @@
     
     This is based on the official documentation: Creating a mirror registry for installation in a restricted network. It is just a short wrapper.
     
+    ;; /var/lib/containers should be 100GB
+    
     ; Install & prepare image registry
     ; find hostname for generating the certificate
     ; hostname -f
@@ -191,9 +193,32 @@
      ```
 
      
+     ;; Installing jq
+
+        wget https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64
+        chmod +x jq-linux64
+        cp jq-linux64 /usr/bin/jq
 
      ;; Create mirror registry pullsecret
 
+
+     ```
+     sh-4.2# export OCP_RELEASE=$(oc version -o json  --client | jq -r '.releaseClientVersion')
+     sh-4.2# export LOCAL_REGISTRY='ip-172-31-14-217.eu-west-2.compute.internal:5000'
+     sh-4.2# export LOCAL_REPOSITORY='ocp4/openshift4'
+     sh-4.2# export PRODUCT_REPO='openshift-release-dev'
+     sh-4.2# export LOCAL_SECRET_JSON='pullsecret.json'
+     sh-4.2# export RELEASE_NAME="4.6.27"
+     sh-4.2# export ARCHITECTURE=x86_64
+     sh-4.2# export RELEASE_NAME="ocp-release"
+     sh-4.2# oc version -o json  --client | jq -r '.releaseClientVersion'
+
+     oc adm -a ${LOCAL_SECRET_JSON} release mirror --from=quay.io/${PRODUCT_REPO}/${RELEASE_NAME}:${OCP_RELEASE}-${ARCHITECTURE} --to=${LOCAL_REGISTRY}/${LOCAL_REPOSITORY} --to-release-image=${LOCAL_REGISTRY}/${LOCAL_REPOSITORY}:${OCP_RELEASE}-${ARCHITECTURE} --dry-run
+
+     oc adm -a ${LOCAL_SECRET_JSON} release mirror --from=quay.io/${PRODUCT_REPO}/${RELEASE_NAME}:${OCP_RELEASE}-${ARCHITECTURE} --to=${LOCAL_REGISTRY}/${LOCAL_REPOSITORY} --to-release-image=${LOCAL_REGISTRY}/${LOCAL_REPOSITORY}:${OCP_RELEASE}-${ARCHITECTURE}
+
+     ;; For certificate issue
+     GODEBUG=x509ignoreCN=0 oc adm -a ${LOCAL_SECRET_JSON} release mirror --from=quay.io/${PRODUCT_REPO}/${RELEASE_NAME}:${OCP_RELEASE}-${ARCHITECTURE} --to=${LOCAL_REGISTRY}/${LOCAL_REPOSITORY} --to-release-image=${LOCAL_REGISTRY}/${LOCAL_REPOSITORY}:${OCP_RELEASE}-${ARCHITECTURE} 
 
 
 ## 3.0 Infrastructure provisioning
