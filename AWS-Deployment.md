@@ -14,6 +14,11 @@
 
 ## 2.0 Bastion Host preparation
 
+  * 2.1 Bastion Host
+
+    This VM will be used installing openshift and cloud pak for data and running the openshift registry mirror for the installation. Configuration: 4 core, 16gb , 500GB disk with internet access
+
+
 2.1 Getting the Installers
 
    * Download installer
