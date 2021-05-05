@@ -94,6 +94,7 @@
     https://cloud.redhat.com/openshift/install/aws/installer-provisioned
 
 
+
       * Getting podman installed on Amazon linux
 https://dev.to/leonards/building-container-image-in-aws-codebuild-with-buildah-8gk
 
