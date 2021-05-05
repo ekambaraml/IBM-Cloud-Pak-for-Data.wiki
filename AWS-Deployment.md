@@ -87,11 +87,11 @@
       release image quay.io/openshift-release-dev/ocp-release@sha256:63545e67cc2af126e289de269ad59940e072af68f4f0cb9c37734f5374afeb60
 
      ```
+  * 2.3 Download the OCP pull secrets
 
-Pull secret
-Download or copy your pull secret. The install program will prompt you for your pull secret during installation.
+    Download or copy your pull secret. The install program will prompt you for your pull secret during installation.
 
-https://cloud.redhat.com/openshift/install/aws/installer-provisioned
+    https://cloud.redhat.com/openshift/install/aws/installer-provisioned
 
 
       * Getting podman installed on Amazon linux
