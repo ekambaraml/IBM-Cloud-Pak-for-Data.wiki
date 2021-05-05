@@ -33,6 +33,7 @@
 
     ; Create Instance
     # aws ec2 run-instances --image-id ami-0d8e27447ec2c8410 --count 1 --security-group-ids _sg-09a0e01a9c94cde4f_  --instance-type c5.xlarge --key-name cx-eu-key --subnet-id <subnet-id>
+    # aws ec2 run-instances --image-id ami-0188c0c5eddd2d032 --count 1 --security-group-ids _sg-09a0e01a9c94cde4f_  --instance-type c5.xlarge --key-name cx-eu-key --subnet-id <subnet-id>
     # aws ec2 describe-instances
     # aws ec2 create-tags --resources i-01add53a0b447ea7b --tags Key=Name,Value=cx-bastion
     # chmod 600 /root/.ssh/cx-eu-key.pem
@@ -89,16 +90,110 @@
      ```
   * 2.3 Download the OCP pull secrets
 
-    Download or copy your pull secret. The install program will prompt you for your pull secret during installation.
+    Login to your redhat subscription account and Download or copy your pull secret into bastion host. It is required for setting up registry mirror.
 
     https://cloud.redhat.com/openshift/install/aws/installer-provisioned
+    ![pullsecret](https://github.com/ekambaraml/IBM-Cloud-Pak-for-Data/blob/main/images/ocp-pullsecret.png)
+
+    ; vi pull-secret.txt
+    
 
 
+  * 2.4 Setup Registry Mirror
+    
+    This is based on the official documentation: Creating a mirror registry for installation in a restricted network. It is just a short wrapper.
+    
+    ; Install & prepare image registry
+    ; find hostname for generating the certificate
+    ; hostname -f
+    ; ip-xxx-31-13-138.eu-west-2.compute.internal
 
-      * Getting podman installed on Amazon linux
-https://dev.to/leonards/building-container-image-in-aws-codebuild-with-buildah-8gk
+    ```
+    subscription-manager register --auto-attach
+    sudo subscription-manager repos --enable=rhel-7-server-extras-rpms
+    yum install -y podman
 
-2.0 Setup Registry mirror
+    yum -y install podman httpd-tools
+    mkdir -p /var/lib/libvirt/images/mirror-registry/{auth,certs,data}
+    openssl req -newkey rsa:4096 -nodes -sha256   -keyout /var/lib/libvirt/images/mirror-registry/certs/domain.key   -x509 -days 365 -subj "/CN=ip-172-31-14-217.eu-west-2.compute.internal" -out /var/lib/libvirt/images/mirror-registry/certs/domain.crt
+    cp -v /var/lib/libvirt/images/mirror-registry/certs/domain.crt /etc/pki/ca-trust/source/anchors/
+    update-ca-trust
+    htpasswd -bBc /var/lib/libvirt/images/mirror-registry/auth/htpasswd admin r3dh4t\!1
+
+    ; Note: Getting podman installed on Amazon linux is currently not working
+    ```
+
+    ; Create internal registry service: 
+     /etc/systemd/system/mirror-registry.service
+     Change REGISTRY_HTTP_ADDR in case you use different network
+
+     ```
+     cat - > /etc/systemd/system/mirror-registry.service <<EOF
+     [Unit]
+     Description=Mirror registry (mirror-registry)
+     After=network.target
+
+     [Service]
+     Type=simple
+     TimeoutStartSec=5m
+
+
+     ExecStartPre=-/usr/bin/podman rm "mirror-registry"
+     ExecStartPre=/usr/bin/podman pull quay.io/redhat-emea-ssa-team/registry:2
+     ExecStart=/usr/bin/podman run --name mirror-registry --net host \
+       -v /var/lib/libvirt/images/mirror-registry/data:/var/lib/registry:z \  
+       -v /var/lib/libvirt/images/mirror-registry/auth:/auth:z \
+       -e "REGISTRY_AUTH=htpasswd" \
+       -e "REGISTRY_HTTP_ADDR=172.31.14.217:5000" \
+       -e "REGISTRY_AUTH_HTPASSWD_REALM=registry-realm" \
+       -e "REGISTRY_AUTH_HTPASSWD_PATH=/auth/htpasswd" \
+       -e "REGISTRY_COMPATIBILITY_SCHEMA1_ENABLED=TRUE" \
+       -v /var/lib/libvirt/images/mirror-registry/certs:/certs:z \
+       -e REGISTRY_HTTP_TLS_CERTIFICATE=/certs/domain.crt \
+       -e REGISTRY_HTTP_TLS_KEY=/certs/domain.key \
+       -e REGISTRY_COMPATIBILITY_SCHEMA1_ENABLED=true \
+       quay.io/redhat-emea-ssa-team/registry:2
+
+
+     ExecReload=-/usr/bin/podman stop "mirror-registry"
+     ExecReload=-/usr/bin/podman rm "mirror-registry"
+     ExecStop=-/usr/bin/podman stop "mirror-registry"
+     Restart=alwaysRestartSec=30
+
+     [Install]
+     WantedBy=multi-user.target
+     EOF
+
+     ```
+
+     ;; Enable and start mirror registry
+     ```
+     systemctl enable --now mirror-registry.service
+     systemctl status mirror-registry.service
+     ```
+
+     ;; Configure firewall for Centos or RHEL
+     firewall-cmd --zone=public --permanent --add-port=5000/tcp
+     firewall-cmd --reload
+
+     ;; Check registry
+     ```
+     ; Test by pushing sample image
+     podman login -u admin -p r3dh4t\!1 ip-172-31-14-217.eu-west-2.compute.internal:5000
+     podman pull busybox
+     podman tag docker.io/library/busybox:latest ip-172-31-14-217.eu-west-2.compute.internal:5000/busybox:latest
+     podman push ip-172-31-14-217.eu-west-2.compute.internal:5000/busybox:latest
+
+
+     curl -u admin:r3dh4t\!1  https://ip-172-31-14-217.eu-west-2.compute.internal:5000/v2/_catalog  
+
+     {"repositories":["busybox"]}
+     ```
+
+     
+
+     ;; Create mirror registry pullsecret
+
 
 
 ## 3.0 Infrastructure provisioning
