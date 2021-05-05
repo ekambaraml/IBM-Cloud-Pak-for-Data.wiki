@@ -16,7 +16,45 @@
 
   * 2.1 Bastion Host
 
-    This VM will be used installing openshift and cloud pak for data and running the openshift registry mirror for the installation. Configuration: 4 core, 16gb , 500GB disk with internet access
+    This VM will be used installing openshift and cloud pak for data and running the openshift registry mirror for the installation. Configuration: 4 core, 16gb , 1000GB disk with internet access
+     ```
+     Create Security Group to control access
+     # aws ec2 create-security-group --group-name bastion-home-sg --description "Security Group rules for Bastion Host"
+
+     ; Allow ssh(port 22) access
+     # aws ec2 authorize-security-group-ingress --group-name bastion-home-sg  --protocol tcp --port 22 --cidr 0.0.0.0/0
+
+     ; Create Key pair and list
+     # aws ec2 create-key-pair --key-name cx-eu-key --query 'KeyMaterial' --output text > cx-eu-key.pem
+     # aws ec2 describe-key-pairs --key-name "cx-eu-key"
+
+     # Find AWS Linux2 AMI id
+     # aws ec2 describe-images --owners amazon --filters 'Name=name,Values=amzn2-ami-hvm-2.0.????????-x86_64-gp2' 'Name=state,Values=available' --output json | jq -r '.Images | sort_by(.CreationDate) | last(.[]).ImageId'
+
+    ; Create Instance
+    # aws ec2 run-instances --image-id ami-0d8e27447ec2c8410 --count 1 --security-group-ids _sg-09a0e01a9c94cde4f_  --instance-type c5.xlarge --key-name cx-eu-key --subnet-id <subnet-id>
+    # aws ec2 describe-instances
+    # aws ec2 create-tags --resources i-01add53a0b447ea7b --tags Key=Name,Value=cx-bastion
+    # chmod 600 /root/.ssh/cx-eu-key.pem
+    # ssh -i ~/.ssh/cx-eu-key.pem  ec2-user@35.178.106.228
+
+
+    ; Attach volume to an instance
+    # aws ec2 create-volume --volume-type gp2 --size 1000  --availability-zone  eu-west-2c
+    # aws ec2 attach-volume --volume-id vol-0dcb8be4e0b3679d8 --instance-id i-01add53a0b447ea7b --device /dev/xvdb
+    
+    ; login to ec2 instance and mount the volume
+    # sudo mkfs -t xfs /dev/nvme1n1
+    # sudo mkdir /data
+    # sudo mount /dev/nvme1n1 /data
+    # df -h
+
+    ; Stop and terminate the Bastion
+    # aws ec2 stop-instances --instance-ids <i-1234567890abcdef0>
+    # aws ec2 terminate-instances --instance-ids <i-1234567890abcdef0>
+```
+
+
 
 
 2.1 Getting the Installers
