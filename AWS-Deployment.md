@@ -1,6 +1,6 @@
 # Deploying OpenShift in AWS Restricted and customer Network
 
-
+![OpenShift Cluster](https://github.com/ekambaraml/IBM-Cloud-Pak-for-Data/blob/main/images/Screen%20Shot%202021-05-04%20at%201.04.46%20PM.png)
 
 ## 1.0 Account setup
 
@@ -47,7 +47,7 @@ https://dev.to/leonards/building-container-image-in-aws-codebuild-with-buildah-8
 
 ## 3.0 Infrastructure provisioning
 
-3.1 Networking
+* 3.1 Networking
   * 3.1.1 VPC
   * 3.1.2 Subnets
   * 3.1.3 Security Groups and Roles
@@ -55,9 +55,9 @@ https://dev.to/leonards/building-container-image-in-aws-codebuild-with-buildah-8
   * 3.1.5 Gateway
   * 3.1.6 Loadbalancer
 
-3.2 Bootstrap
-3.3 Master
-3.4 Worker Nodes
+* 3.2 Bootstrap
+* 3.3 Master
+* 3.4 Worker Nodes
 
 
 ## 4.0 OpenShift Install
