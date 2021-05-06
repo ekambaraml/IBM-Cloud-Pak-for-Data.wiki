@@ -251,6 +251,16 @@ release image ip-172-31-14-217.eu-west-2.compute.internal:5000/ocp4/openshift4@s
 
 ## 4.0 OpenShift Install
 
+
+
+ssh-keygen 
+eval "$(ssh-agent -s)"
+ssh-add  ~/.ssh/id_rsa
+
+;; Create Manifest
+mkdir clusterconfig
+
+
 4.1 Cluster provisioning
 4.2 Bootstrap de-provision
 
